@@ -104,7 +104,7 @@ function Index() {
               </span>
               <h1 className="font-display text-6xl italic leading-[0.95] text-burgundy md:text-7xl lg:text-[5.5rem]">
                 A Drop <br />
-                <span className="text-gold">of</span> Confidence
+                <span className="text-gold">of</span> confidence...
               </h1>
               <p className="mt-8 max-w-md text-base leading-relaxed text-burgundy/75">
                 Indulge in a fragrance crafted to transcend time — a drop of elegance,
