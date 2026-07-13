@@ -316,28 +316,6 @@ function Index() {
           </div>
         </section>
 
-        {/* TESTIMONIAL */}
-        <section className="bg-burgundy py-24 text-cream">
-          <div className="mx-auto max-w-4xl px-6 text-center lg:px-10">
-            <span className="text-xs uppercase tracking-[0.3em] text-gold">What Our Clients Say</span>
-            <blockquote className="mt-8 font-display text-3xl italic leading-snug md:text-5xl">
-              “Sweet Obsession is pure magic — sweet, irresistible blend perfect for date nights.
-              I always receive compliments on it.”
-            </blockquote>
-            <div className="mt-10 flex items-center justify-center gap-4">
-              <div className="h-12 w-12 rounded-full bg-gold/30 ring-2 ring-gold" />
-              <div className="text-left">
-                <div className="font-display text-lg italic">Sophia L.</div>
-                <div className="text-xs uppercase tracking-wider text-cream/60">Founder, Argile & Co.</div>
-              </div>
-            </div>
-            <div className="mt-8 flex justify-center gap-1.5">
-              {[0, 1, 2].map((i) => (
-                <span key={i} className={`h-1.5 rounded-full transition-all ${i === 0 ? "w-8 bg-gold" : "w-1.5 bg-cream/30"}`} />
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* COMMITMENT */}
         <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
