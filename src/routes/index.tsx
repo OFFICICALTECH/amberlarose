@@ -103,11 +103,11 @@ function Index() {
                 <span className="h-px w-8 bg-gold" /> New Season 2026
               </span>
               <h1 className="font-display text-6xl italic leading-[0.95] text-burgundy md:text-7xl lg:text-[5.5rem]">
-                A Symphony <br />
-                <span className="text-gold">of</span> Scent
+                A Drop <br />
+                <span className="text-gold">of</span> Confidence
               </h1>
               <p className="mt-8 max-w-md text-base leading-relaxed text-burgundy/75">
-                Indulge in a fragrance crafted to transcend time — a symphony of elegance,
+                Indulge in a fragrance crafted to transcend time — a drop of elegance,
                 mystery and allure, designed for those who wear confidence as a signature.
               </p>
 
