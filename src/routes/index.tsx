@@ -3,9 +3,13 @@ import { Search, ShoppingBag, ArrowRight, ArrowUpRight, Star, Leaf, Sparkles, Aw
 import logo from "@/assets/amber-la-rose-logo.png.asset.json";
 import heroBottle from "@/assets/hero-bottle.png";
 import aboutHand from "@/assets/about-hand.jpg";
-import scentRose from "@/assets/scent-rose.jpg";
-import scentNoir from "@/assets/scent-noir.jpg";
-import scentAmber from "@/assets/scent-amber.jpg";
+import bloomImg from "@/assets/bloom.png.asset.json";
+import darkAuraImg from "@/assets/dark-aura.jpg.asset.json";
+import sweetObsessionImg from "@/assets/sweet-obsession.png.asset.json";
+import alphaEliteImg from "@/assets/alpha-elite.jpg.asset.json";
+import silverMountainImg from "@/assets/silver-mountain.png.asset.json";
+import yslLibreImg from "@/assets/ysl-libre.png.asset.json";
+import azzaroWantedImg from "@/assets/azzaro-wanted.png.asset.json";
 import purityImg from "@/assets/purity.jpg";
 
 export const Route = createFileRoute("/")({
@@ -15,9 +19,13 @@ export const Route = createFileRoute("/")({
 const navLinks = ["Home", "Collection", "Story", "Journal", "Contact"];
 
 const collection = [
-  { name: "Rose Absolute", tag: "Floral · Amber", price: "$185", img: scentRose },
-  { name: "Noir Éclat", tag: "Smoky · Oud", price: "$245", img: scentNoir },
-  { name: "Velvet Amber", tag: "Warm · Woody", price: "$210", img: scentAmber },
+  { name: "Bloom", tag: "Floral · Radiant", price: "$185", img: bloomImg.url },
+  { name: "Dark Aura", tag: "Smoky · Bold", price: "$245", img: darkAuraImg.url },
+  { name: "Sweet Obsession", tag: "Sweet · Feminine", price: "$210", img: sweetObsessionImg.url },
+  { name: "Alpha Elite", tag: "Woody · Powerful", price: "$220", img: alphaEliteImg.url },
+  { name: "Silver Mountain", tag: "Fresh · Crisp", price: "$195", img: silverMountainImg.url },
+  { name: "YSL Libre", tag: "Floral · Vanilla", price: "$205", img: yslLibreImg.url },
+  { name: "Azzaro Wanted", tag: "Spicy · Warm", price: "$215", img: azzaroWantedImg.url },
 ];
 
 const stats = [
@@ -215,7 +223,7 @@ function Index() {
               </a>
             </div>
 
-            <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {collection.map((p) => (
                 <article key={p.name} className="group flex flex-col overflow-hidden rounded-md border border-burgundy/10 bg-background transition-all hover:border-gold hover:shadow-xl">
                   <div className="aspect-[4/5] overflow-hidden bg-cream">
