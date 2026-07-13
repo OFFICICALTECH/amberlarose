@@ -18,11 +18,14 @@ export const Route = createFileRoute("/")({
 
 const navLinks = ["Home", "Collection", "Story", "Journal", "Contact"];
 
-const collection = [
+const timelessCollection = [
   { name: "Bloom", tag: "Floral · Radiant", price: "$185", img: bloomImg.url },
-  { name: "Dark Aura", tag: "Smoky · Bold", price: "$245", img: darkAuraImg.url },
   { name: "Sweet Obsession", tag: "Sweet · Feminine", price: "$210", img: sweetObsessionImg.url },
   { name: "Alpha Elite", tag: "Woody · Powerful", price: "$220", img: alphaEliteImg.url },
+  { name: "Dark Aura", tag: "Smoky · Bold", price: "$245", img: darkAuraImg.url },
+];
+
+const designerCollection = [
   { name: "Silver Mountain", tag: "Fresh · Crisp", price: "$195", img: silverMountainImg.url },
   { name: "YSL Libre", tag: "Floral · Vanilla", price: "$205", img: yslLibreImg.url },
   { name: "Azzaro Wanted", tag: "Spicy · Warm", price: "$215", img: azzaroWantedImg.url },
