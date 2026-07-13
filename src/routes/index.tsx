@@ -215,12 +215,9 @@ function Index() {
         <section className="bg-cream/60 py-24">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-              <div>
-                <span className="text-xs uppercase tracking-[0.3em] text-gold">Featured Collection</span>
-                <h2 className="mt-3 font-display text-4xl italic text-burgundy md:text-5xl">
-                  This Season's Signatures
-                </h2>
-              </div>
+            <div>
+              <span className="text-xs uppercase tracking-[0.3em] text-gold">Featured Collection</span>
+            </div>
               <a href="#" className="inline-flex items-center gap-2 border-b border-gold pb-1 text-sm font-medium uppercase tracking-wider text-burgundy hover:text-gold">
                 View all <ArrowRight size={14} />
               </a>
