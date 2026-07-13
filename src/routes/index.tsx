@@ -321,7 +321,7 @@ function Index() {
           <div className="mx-auto max-w-4xl px-6 text-center lg:px-10">
             <span className="text-xs uppercase tracking-[0.3em] text-gold">What Our Clients Say</span>
             <blockquote className="mt-8 font-display text-3xl italic leading-snug md:text-5xl">
-              “Sweet Obsession is pure magic — the bold, seductive blend is perfect for evenings.
+              “Sweet Obsession is pure magic — sweet, irresistible blend perfect for date nights.
               I always receive compliments on it.”
             </blockquote>
             <div className="mt-10 flex items-center justify-center gap-4">
