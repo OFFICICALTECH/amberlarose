@@ -282,11 +282,13 @@ function Index() {
                     <div className="flex flex-1 flex-col p-6">
                       <h3 className="font-display text-2xl italic text-burgundy">{p.name}</h3>
                       <p className="mt-1 text-xs uppercase tracking-wider text-burgundy/50">{p.tag}</p>
-                      <div className="mt-6 flex items-center justify-between">
-                        <button className="rounded-full bg-burgundy px-5 py-2 text-xs font-medium uppercase tracking-wider text-cream transition-colors hover:bg-gold hover:text-burgundy">
-                          Shop Now
-                        </button>
-                        <span className="font-display text-xl text-burgundy">{p.price}</span>
+                      <div className="mt-6 flex items-center">
+                        <Link
+                          to="/signup"
+                          className="rounded-full bg-burgundy px-5 py-2 text-xs font-medium uppercase tracking-wider text-cream transition-colors hover:bg-gold hover:text-burgundy"
+                        >
+                          Sign Up to Order
+                        </Link>
                       </div>
                     </div>
                   </article>
