@@ -327,6 +327,28 @@ function Index() {
           </div>
         </section>
 
+        {/* TESTIMONIAL */}
+        <section className="bg-cream py-24">
+          <div className="mx-auto max-w-3xl px-6 text-center lg:px-10">
+            <blockquote className="font-display text-3xl italic leading-snug text-burgundy md:text-4xl">
+              “Sweet Obsession is absolutely captivating — the sweet, irresistible blend perfect for date nights.”
+            </blockquote>
+            <div className="mt-10 flex items-center justify-center gap-4">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-burgundy font-display text-lg text-cream">
+                SL
+              </div>
+              <div className="text-left">
+                <p className="font-display text-lg text-burgundy">Sophia L.</p>
+                <p className="text-sm text-burgundy/60">Founder, Argile & Co.</p>
+              </div>
+            </div>
+            <div className="mt-10 flex justify-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-burgundy" />
+              <span className="h-2 w-2 rounded-full bg-burgundy/30" />
+              <span className="h-2 w-2 rounded-full bg-burgundy/30" />
+            </div>
+          </div>
+        </section>
 
         {/* COMMITMENT */}
         <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
