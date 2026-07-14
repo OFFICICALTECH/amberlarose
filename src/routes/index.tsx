@@ -77,10 +77,11 @@ function Index() {
             </button>
             <Link
               to="/signup"
-              className="hidden items-center gap-1.5 rounded-full bg-burgundy px-4 py-2 text-sm font-medium text-cream transition-colors hover:bg-burgundy-deep sm:inline-flex"
+              className="inline-flex items-center gap-1.5 rounded-full bg-burgundy px-3 py-2 text-sm font-medium text-cream transition-colors hover:bg-burgundy-deep sm:px-4"
+              aria-label="Sign Up"
             >
               <UserPlus size={16} strokeWidth={1.5} />
-              Sign Up
+              <span className="hidden sm:inline">Sign Up</span>
             </Link>
             <button aria-label="Cart" className="relative rounded-full border border-burgundy/20 p-2 transition-colors hover:border-gold hover:text-gold">
               <ShoppingBag size={16} strokeWidth={1.5} />
