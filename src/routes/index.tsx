@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Search, ShoppingBag, ArrowRight, ArrowUpRight, Star, Leaf, Sparkles, Award, Instagram } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Search, ShoppingBag, ArrowRight, ArrowUpRight, Star, Leaf, Sparkles, Award, Instagram, UserPlus } from "lucide-react";
 import logo from "@/assets/amber-la-rose-logo.png.asset.json";
 import heroBottle from "@/assets/hero-bottle.png";
 import aboutHand from "@/assets/about-hand.jpg";
@@ -75,6 +75,14 @@ function Index() {
               <Search size={16} strokeWidth={1.5} />
               <span className="hidden sm:inline">Search</span>
             </button>
+            <Link
+              to="/signup"
+              className="inline-flex items-center gap-1.5 rounded-full bg-burgundy px-3 py-2 text-sm font-medium text-cream transition-colors hover:bg-burgundy-deep sm:px-4"
+              aria-label="Sign Up"
+            >
+              <UserPlus size={16} strokeWidth={1.5} />
+              <span className="hidden sm:inline">Sign Up</span>
+            </Link>
             <button aria-label="Cart" className="relative rounded-full border border-burgundy/20 p-2 transition-colors hover:border-gold hover:text-gold">
               <ShoppingBag size={16} strokeWidth={1.5} />
               <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[10px] font-medium text-burgundy">
@@ -242,11 +250,13 @@ function Index() {
                     <div className="flex flex-1 flex-col p-6">
                       <h3 className="font-display text-2xl italic text-burgundy">{p.name}</h3>
                       <p className="mt-1 text-xs uppercase tracking-wider text-burgundy/50">{p.tag}</p>
-                      <div className="mt-6 flex items-center justify-between">
-                        <button className="rounded-full bg-burgundy px-5 py-2 text-xs font-medium uppercase tracking-wider text-cream transition-colors hover:bg-gold hover:text-burgundy">
-                          Shop Now
-                        </button>
-                        <span className="font-display text-xl text-burgundy">{p.price}</span>
+                      <div className="mt-6 flex items-center">
+                        <Link
+                          to="/signup"
+                          className="rounded-full bg-burgundy px-5 py-2 text-xs font-medium uppercase tracking-wider text-cream transition-colors hover:bg-gold hover:text-burgundy"
+                        >
+                          Sign Up to Order
+                        </Link>
                       </div>
                     </div>
                   </article>
@@ -273,11 +283,13 @@ function Index() {
                     <div className="flex flex-1 flex-col p-6">
                       <h3 className="font-display text-2xl italic text-burgundy">{p.name}</h3>
                       <p className="mt-1 text-xs uppercase tracking-wider text-burgundy/50">{p.tag}</p>
-                      <div className="mt-6 flex items-center justify-between">
-                        <button className="rounded-full bg-burgundy px-5 py-2 text-xs font-medium uppercase tracking-wider text-cream transition-colors hover:bg-gold hover:text-burgundy">
-                          Shop Now
-                        </button>
-                        <span className="font-display text-xl text-burgundy">{p.price}</span>
+                      <div className="mt-6 flex items-center">
+                        <Link
+                          to="/signup"
+                          className="rounded-full bg-burgundy px-5 py-2 text-xs font-medium uppercase tracking-wider text-cream transition-colors hover:bg-gold hover:text-burgundy"
+                        >
+                          Sign Up to Order
+                        </Link>
                       </div>
                     </div>
                   </article>
@@ -316,6 +328,28 @@ function Index() {
           </div>
         </section>
 
+        {/* TESTIMONIAL */}
+        <section className="bg-cream py-24">
+          <div className="mx-auto max-w-3xl px-6 text-center lg:px-10">
+            <blockquote className="font-display text-3xl italic leading-snug text-burgundy md:text-4xl">
+              “Sweet Obsession is absolutely captivating — the sweet, irresistible blend perfect for date nights.”
+            </blockquote>
+            <div className="mt-10 flex items-center justify-center gap-4">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-burgundy font-display text-lg text-cream">
+                SL
+              </div>
+              <div className="text-left">
+                <p className="font-display text-lg text-burgundy">Sophia L.</p>
+                <p className="text-sm text-burgundy/60">Founder, Argile & Co.</p>
+              </div>
+            </div>
+            <div className="mt-10 flex justify-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-burgundy" />
+              <span className="h-2 w-2 rounded-full bg-burgundy/30" />
+              <span className="h-2 w-2 rounded-full bg-burgundy/30" />
+            </div>
+          </div>
+        </section>
 
         {/* COMMITMENT */}
         <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
