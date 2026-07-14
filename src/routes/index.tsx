@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Search, ShoppingBag, ArrowRight, ArrowUpRight, Star, Leaf, Sparkles, Award, Instagram, UserPlus } from "lucide-react";
+import { Search, ShoppingBag, ArrowRight, ArrowUpRight, Star, Leaf, Sparkles, Award, Instagram, UserPlus, X } from "lucide-react";
+import { useState } from "react";
 import logo from "@/assets/amber-la-rose-logo.png.asset.json";
 import heroBottle from "@/assets/hero-bottle.png";
 import aboutHand from "@/assets/about-hand.jpg";
@@ -19,10 +20,16 @@ export const Route = createFileRoute("/")({
 const navLinks = ["Home", "Collection", "Story", "Journal", "Contact"];
 
 const timelessCollection = [
-  { name: "Bloom", tag: "Floral · Radiant", price: "$185", img: bloomImg.url },
-  { name: "Sweet Obsession", tag: "Sweet · Feminine", price: "$210", img: sweetObsessionImg.url },
-  { name: "Alpha Elite", tag: "Woody · Powerful", price: "$220", img: alphaEliteImg.url },
-  { name: "Dark Aura", tag: "Smoky · Bold", price: "$245", img: darkAuraImg.url },
+  { name: "Bloom", tag: "Floral · Radiant", img: bloomImg.url },
+  { name: "Sweet Obsession", tag: "Sweet · Feminine", img: sweetObsessionImg.url },
+  { name: "Alpha Elite", tag: "Woody · Powerful", img: alphaEliteImg.url },
+  { name: "Dark Aura", tag: "Smoky · Bold", img: darkAuraImg.url },
+];
+
+const timelessSizes = [
+  { size: "10ml", price: "₦4,500" },
+  { size: "30ml", price: "₦9,500" },
+  { size: "50ml", price: "₦14,000" },
 ];
 
 const designerCollection = [
@@ -46,6 +53,8 @@ const reasons = [
 ];
 
 function Index() {
+  const [openScent, setOpenScent] = useState<string | null>(null);
+  const activeScent = timelessCollection.find((s) => s.name === openScent) ?? null;
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Nav */}
@@ -237,7 +246,12 @@ function Index() {
               <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {timelessCollection.map((p) => (
                   <article key={p.name} className="group flex flex-col overflow-hidden rounded-md border border-burgundy/10 bg-background transition-all hover:border-gold hover:shadow-xl">
-                    <div className="aspect-[4/5] overflow-hidden bg-cream">
+                    <button
+                      type="button"
+                      onClick={() => setOpenScent(p.name)}
+                      className="aspect-[4/5] overflow-hidden bg-cream text-left"
+                      aria-label={`View sizes for ${p.name}`}
+                    >
                       <img
                         src={p.img}
                         alt={p.name}
@@ -246,23 +260,83 @@ function Index() {
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
-                    </div>
+                    </button>
                     <div className="flex flex-1 flex-col p-6">
-                      <h3 className="font-display text-2xl italic text-burgundy">{p.name}</h3>
+                      <button
+                        type="button"
+                        onClick={() => setOpenScent(p.name)}
+                        className="text-left font-display text-2xl italic text-burgundy hover:text-gold"
+                      >
+                        {p.name}
+                      </button>
                       <p className="mt-1 text-xs uppercase tracking-wider text-burgundy/50">{p.tag}</p>
                       <div className="mt-6 flex items-center">
-                        <Link
-                          to="/signup"
+                        <button
+                          type="button"
+                          onClick={() => setOpenScent(p.name)}
                           className="rounded-full bg-burgundy px-5 py-2 text-xs font-medium uppercase tracking-wider text-cream transition-colors hover:bg-gold hover:text-burgundy"
                         >
-                          Sign Up to Order
-                        </Link>
+                          View Sizes
+                        </button>
                       </div>
                     </div>
                   </article>
                 ))}
               </div>
             </div>
+
+            {activeScent && (
+              <div
+                className="fixed inset-0 z-50 flex items-center justify-center bg-burgundy/60 px-4 backdrop-blur-sm"
+                onClick={() => setOpenScent(null)}
+                role="dialog"
+                aria-modal="true"
+              >
+                <div
+                  className="relative w-full max-w-md rounded-lg bg-background p-8 shadow-2xl"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenScent(null)}
+                    aria-label="Close"
+                    className="absolute right-4 top-4 rounded-full p-1.5 text-burgundy/60 hover:bg-cream hover:text-burgundy"
+                  >
+                    <X size={18} />
+                  </button>
+                  <div className="flex items-center gap-4">
+                    <img src={activeScent.img} alt={activeScent.name} className="h-20 w-20 rounded-md object-cover" />
+                    <div>
+                      <h4 className="font-display text-2xl italic text-burgundy">{activeScent.name}</h4>
+                      <p className="text-xs uppercase tracking-wider text-burgundy/50">{activeScent.tag}</p>
+                    </div>
+                  </div>
+                  <p className="mt-6 text-xs uppercase tracking-[0.3em] text-gold">Select size</p>
+                  <div className="mt-4 space-y-3">
+                    {timelessSizes.map((s) => (
+                      <div
+                        key={s.size}
+                        className="flex items-center justify-between rounded-md border border-burgundy/15 bg-cream/40 px-5 py-4 transition-colors hover:border-gold"
+                      >
+                        <div>
+                          <p className="font-display text-lg text-burgundy">{s.size}</p>
+                          <p className="text-xs uppercase tracking-wider text-burgundy/60">Eau de Parfum</p>
+                        </div>
+                        <div className="flex items-center gap-4">
+                          <span className="font-display text-lg text-burgundy">{s.price}</span>
+                          <Link
+                            to="/signup"
+                            className="rounded-full bg-burgundy px-4 py-2 text-xs font-medium uppercase tracking-wider text-cream hover:bg-gold hover:text-burgundy"
+                          >
+                            Order
+                          </Link>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* Designer Collection */}
             <div className="mt-20">
