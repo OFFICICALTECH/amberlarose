@@ -75,6 +75,13 @@ function Index() {
               <Search size={16} strokeWidth={1.5} />
               <span className="hidden sm:inline">Search</span>
             </button>
+            <Link
+              to="/signup"
+              className="hidden items-center gap-1.5 rounded-full bg-burgundy px-4 py-2 text-sm font-medium text-cream transition-colors hover:bg-burgundy-deep sm:inline-flex"
+            >
+              <UserPlus size={16} strokeWidth={1.5} />
+              Sign Up
+            </Link>
             <button aria-label="Cart" className="relative rounded-full border border-burgundy/20 p-2 transition-colors hover:border-gold hover:text-gold">
               <ShoppingBag size={16} strokeWidth={1.5} />
               <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[10px] font-medium text-burgundy">
