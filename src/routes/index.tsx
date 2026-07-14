@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Search, ShoppingBag, ArrowRight, ArrowUpRight, Star, Leaf, Sparkles, Award, Instagram } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Search, ShoppingBag, ArrowRight, ArrowUpRight, Star, Leaf, Sparkles, Award, Instagram, UserPlus } from "lucide-react";
 import logo from "@/assets/amber-la-rose-logo.png.asset.json";
 import heroBottle from "@/assets/hero-bottle.png";
 import aboutHand from "@/assets/about-hand.jpg";
