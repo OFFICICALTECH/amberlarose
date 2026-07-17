@@ -1,0 +1,6 @@
+{
+  "name": "Amber La Rose",
+  "description": "Artisan luxury fragrances and custom fragrance matching experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
