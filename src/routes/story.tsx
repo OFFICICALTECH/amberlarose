@@ -40,8 +40,7 @@ export const Route = createFileRoute("/story")({
 function Story() {
   const [hasSession, setHasSession] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const { cartItems, setIsOpen } = useCart();
-  const itemCount = cartItems?.reduce((sum, item) => sum + item.quantity, 0) || 0;
+  const { itemCount, setIsOpen } = useCart();
 
   useEffect(() => {
     setMounted(true);

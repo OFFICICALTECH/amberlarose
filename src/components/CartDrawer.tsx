@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useCart } from "@/hooks/useCart";
 import { motion, AnimatePresence } from "motion/react";
 import {

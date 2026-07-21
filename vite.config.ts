@@ -37,7 +37,7 @@ export default defineConfig({
     {
       name: "lovable-assets-proxy-plugin",
       configureServer(server) {
-        const proxyMiddleware = async (req, res, next) => {
+        const proxyMiddleware = async (req: any, res: any, next: any) => {
           if (req.url && req.url.startsWith("/__l5e/")) {
             try {
               const targetUrl = `https://${proxyTargetHost}${req.url}`;

@@ -1,4 +1,3 @@
-
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -220,7 +219,7 @@ const containerVariants = {
       delayChildren: 0.05,
     },
   },
-};
+} as const;
 
 const itemVariants = {
   hidden: { opacity: 0, y: 30 },
@@ -228,12 +227,12 @@ const itemVariants = {
     opacity: 1,
     y: 0,
     transition: {
-      type: "spring",
+      type: "spring" as const,
       stiffness: 70,
       damping: 15,
     },
   },
-};
+} as const;
 
 const leftSlideVariants = {
   hidden: { opacity: 0, x: -50 },
@@ -241,12 +240,12 @@ const leftSlideVariants = {
     opacity: 1,
     x: 0,
     transition: {
-      type: "spring",
+      type: "spring" as const,
       stiffness: 60,
       damping: 14,
     },
   },
-};
+} as const;
 
 const rightSlideVariants = {
   hidden: { opacity: 0, x: 50 },
@@ -254,12 +253,12 @@ const rightSlideVariants = {
     opacity: 1,
     x: 0,
     transition: {
-      type: "spring",
+      type: "spring" as const,
       stiffness: 60,
       damping: 14,
     },
   },
-};
+} as const;
 
 function Index() {
   const { itemCount, setIsOpen, addItem } = useCart();
@@ -354,7 +353,7 @@ function Index() {
               height={36}
               className="h-9 w-9 rounded-full object-cover"
             />
-            <span className="font-display text-xl font-bold leading-none tracking-tight text-burgundy drop-shadow-[0_1px_1px_rgba(255,255,255,0.5)]">
+            <span className="font-display text-xl font-bold leading-none tracking-tight text-burgundy">
               Amber La Rose
             </span>
           </Link>
@@ -461,14 +460,11 @@ function Index() {
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6"
             >
-              <span className="mb-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em] text-gold drop-shadow-[0_1px_2px_rgba(0,0,0,0.15)]">
-                <span className="h-px w-8 bg-gold" /> New Season 2026
-              </span>
-              <h1 className="font-display text-6xl font-bold italic leading-[0.95] text-burgundy md:text-7xl lg:text-[5.5rem] drop-shadow-[0_2px_4px_rgba(255,255,255,0.7)]">
+              <h1 className="font-display text-6xl font-bold italic leading-[0.95] text-burgundy md:text-7xl lg:text-[5.5rem]">
                 A Drop <br />
                 <span className="text-gold font-bold">of</span> confidence...
               </h1>
-              <p className="mt-8 max-w-md text-base font-semibold leading-relaxed text-burgundy drop-shadow-[0_1px_3px_rgba(255,255,255,0.9)]">
+              <p className="mt-8 max-w-md text-base font-semibold leading-relaxed text-burgundy">
                 Indulge in a fragrance crafted to transcend time — a drop of elegance, mystery and
                 allure, designed for those who wear confidence as a signature.
               </p>
@@ -498,14 +494,16 @@ function Index() {
               </div>
 
               <div className="mt-12 max-w-xs border-l border-gold/40 pl-5">
-                <p className="font-display text-lg font-bold text-burgundy drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">Our Craft</p>
-                <p className="mt-1 text-sm font-semibold text-burgundy drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+                <p className="font-display text-lg font-bold text-burgundy">
+                  Our Craft
+                </p>
+                <p className="mt-1 text-sm font-semibold text-burgundy">
                   Harnessing the power of natural ingredients to reveal the shape of your
                   personality.
                 </p>
                 <a
                   href="#"
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-gold hover:underline drop-shadow-[0_1px_2px_rgba(255,255,255,0.5)]"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-gold hover:underline"
                 >
                   Explore More <ArrowUpRight size={14} />
                 </a>
@@ -976,8 +974,9 @@ function Index() {
                       type="button"
                       onClick={() => setActiveTestimonial(index)}
                       aria-label={`Go to slide ${index + 1}`}
-                      className={`h-2 rounded-full transition-all duration-500 ${activeTestimonial === index ? "w-6 bg-burgundy" : "w-2 bg-burgundy/20"
-                        }`}
+                      className={`h-2 rounded-full transition-all duration-500 ${
+                        activeTestimonial === index ? "w-6 bg-burgundy" : "w-2 bg-burgundy/20"
+                      }`}
                     />
                   ))}
                 </div>
@@ -1068,17 +1067,19 @@ function Index() {
                           setActiveFaqTab(idx);
                           setOpenFaqIndex(0); // auto-open first item on category change
                         }}
-                        className={`w-full text-left rounded-lg px-5 py-4 text-sm font-medium transition-all duration-300 border ${activeFaqTab === idx
+                        className={`w-full text-left rounded-lg px-5 py-4 text-sm font-medium transition-all duration-300 border ${
+                          activeFaqTab === idx
                             ? "bg-burgundy text-cream border-burgundy shadow-md scale-[1.02]"
                             : "bg-white/80 hover:bg-white text-burgundy/80 hover:text-burgundy border-burgundy/10 hover:border-burgundy/25"
-                          }`}
+                        }`}
                       >
                         <div className="flex items-center justify-between">
                           <span>{item.category}</span>
                           <ChevronRight
                             size={16}
-                            className={`transform transition-transform duration-300 ${activeFaqTab === idx ? "translate-x-1 text-gold" : "text-burgundy/40"
-                              } hidden sm:block`}
+                            className={`transform transition-transform duration-300 ${
+                              activeFaqTab === idx ? "translate-x-1 text-gold" : "text-burgundy/40"
+                            } hidden sm:block`}
                           />
                         </div>
                       </button>
@@ -1129,10 +1130,11 @@ function Index() {
                                 {faq.q}
                               </span>
                               <div
-                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${isOpen
+                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                                  isOpen
                                     ? "border-gold bg-gold/10 text-gold"
                                     : "border-burgundy/20 text-burgundy/60 group-hover:border-burgundy/40"
-                                  }`}
+                                }`}
                               >
                                 {isOpen ? (
                                   <Minus size={14} strokeWidth={2.5} />
