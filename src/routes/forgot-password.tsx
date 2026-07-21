@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Mail, Send } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import logo from "@/assets/amber-la-rose-logo.png.asset.json";
+import { fallbackAssetUrl } from "@/lib/asset";
+import logo from "@/assets/Amber-la-rose- logo.jpg";
 
 export const Route = createFileRoute("/forgot-password")({
   component: ForgotPassword,
@@ -45,7 +46,16 @@ function ForgotPassword() {
       <header className="sticky top-0 z-40 border-b border-burgundy/10 bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
           <Link to="/" className="flex items-center gap-2">
-            <img src={logo.url} alt="Amber La Rose" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
+            <img
+              src={logo}
+              alt="Amber La Rose"
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-full object-cover"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = fallbackAssetUrl;
+              }}
+            />
             <span className="font-display text-xl leading-none tracking-tight text-burgundy">
               Amber La Rose
             </span>

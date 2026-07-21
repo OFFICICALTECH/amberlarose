@@ -1,16 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search, ShoppingBag, ArrowRight, ArrowUpRight, Star, Leaf, Sparkles, Award, Instagram, UserPlus, X } from "lucide-react";
 import { useState } from "react";
-import logo from "@/assets/amber-la-rose-logo.png.asset.json";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { fallbackAssetUrl } from "@/lib/asset";
+import logo from "@/assets/Amber-la-rose- logo.jpg";
 import heroBottle from "@/assets/hero-bottle.png";
 import aboutHand from "@/assets/about-hand.jpg";
-import bloomImg from "@/assets/bloom.png.asset.json";
-import darkAuraImg from "@/assets/dark-aura.jpg.asset.json";
-import sweetObsessionImg from "@/assets/sweet-obsession.png.asset.json";
-import alphaEliteImg from "@/assets/alpha-elite.jpg.asset.json";
-import silverMountainImg from "@/assets/silver-mountain.png.asset.json";
-import yslLibreImg from "@/assets/ysl-libre.png.asset.json";
-import azzaroWantedImg from "@/assets/azzaro-wanted.png.asset.json";
+import bloomImg from "@/assets/bloom.jpg";
+import darkAuraImg from "@/assets/dark-aura.jpg";
+import sweetObsessionImg from "@/assets/sweet-obsession.jpg";
+import alphaEliteImg from "@/assets/Alpha Elite.jpg";
+import silverMountainImg from "@/assets/silver-mountain.jpg";
+import yslLibreImg from "@/assets/YSL-libre.jpg";
+import azzaroWantedImg from "@/assets/azzaro-wanted.jpg";
 import purityImg from "@/assets/purity.jpg";
 
 export const Route = createFileRoute("/")({
@@ -20,10 +22,10 @@ export const Route = createFileRoute("/")({
 const navLinks = ["Home", "Collection", "Story", "Journal", "Contact"];
 
 const timelessCollection = [
-  { name: "Bloom", tag: "Floral · Radiant", img: bloomImg.url },
-  { name: "Sweet Obsession", tag: "Sweet · Feminine", img: sweetObsessionImg.url },
-  { name: "Alpha Elite", tag: "Woody · Powerful", img: alphaEliteImg.url },
-  { name: "Dark Aura", tag: "Smoky · Bold", img: darkAuraImg.url },
+  { name: "Bloom", tag: "Floral · Radiant", img: bloomImg },
+  { name: "Sweet Obsession", tag: "Sweet · Feminine", img: sweetObsessionImg },
+  { name: "Alpha Elite", tag: "Woody · Powerful", img: alphaEliteImg },
+  { name: "Dark Aura", tag: "Smoky · Bold", img: darkAuraImg },
 ];
 
 const timelessSizes = [
@@ -33,9 +35,14 @@ const timelessSizes = [
 ];
 
 const designerCollection = [
-  { name: "Silver Mountain", tag: "Fresh · Crisp", price: "$195", img: silverMountainImg.url },
-  { name: "YSL Libre", tag: "Floral · Vanilla", price: "$205", img: yslLibreImg.url },
-  { name: "Azzaro Wanted", tag: "Spicy · Warm", price: "$215", img: azzaroWantedImg.url },
+  { name: "Silver Mountain", tag: "Fresh · Crisp", price: "$195", img: silverMountainImg },
+  { name: "YSL Libre", tag: "Floral · Vanilla", price: "$205", img: yslLibreImg },
+  { name: "Azzaro Wanted", tag: "Spicy · Warm", price: "$215", img: azzaroWantedImg },
+];
+
+const designerSizes = [
+  { size: "30ml", price: "₦11,000" },
+  { size: "50ml", price: "₦16,000" },
 ];
 
 const stats = [
@@ -54,14 +61,27 @@ const reasons = [
 
 function Index() {
   const [openScent, setOpenScent] = useState<string | null>(null);
-  const activeScent = timelessCollection.find((s) => s.name === openScent) ?? null;
+  const activeScent = timelessCollection.find((s) => s.name === openScent) || designerCollection.find((s) => s.name === openScent) || null;
+  const isDesignerScent = activeScent && !timelessCollection.find((s) => s.name === activeScent.name);
+  
+  // Initialize scroll animations
+  useScrollAnimation();
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Nav */}
       <header className="sticky top-0 z-40 border-b border-burgundy/10 bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
           <a href="#" className="flex items-center gap-2">
-            <img src={logo.url} alt="Amber La Rose" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
+            <img
+              src={logo}
+              alt="Amber La Rose"
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-full object-cover"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = fallbackAssetUrl;
+              }}
+            />
             <span className="font-display text-xl leading-none tracking-tight text-burgundy">
               Amber La Rose
             </span>
@@ -243,7 +263,7 @@ function Index() {
             {/* Timeless Collection */}
             <div className="mt-14">
               <h3 className="mb-8 font-display text-2xl italic text-burgundy">Timeless Collection</h3>
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="animate-stagger grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {timelessCollection.map((p) => (
                   <article key={p.name} className="group flex flex-col overflow-hidden rounded-md border border-burgundy/10 bg-background transition-all hover:border-gold hover:shadow-xl">
                     <button
@@ -259,6 +279,9 @@ function Index() {
                         height={900}
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = fallbackAssetUrl;
+                        }}
                       />
                     </button>
                     <div className="flex flex-1 flex-col p-6">
@@ -305,7 +328,14 @@ function Index() {
                     <X size={18} />
                   </button>
                   <div className="flex items-center gap-4">
-                    <img src={activeScent.img} alt={activeScent.name} className="h-20 w-20 rounded-md object-cover" />
+                    <img
+                      src={activeScent.img}
+                      alt={activeScent.name}
+                      className="h-20 w-20 rounded-md object-cover"
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = fallbackAssetUrl;
+                      }}
+                    />
                     <div>
                       <h4 className="font-display text-2xl italic text-burgundy">{activeScent.name}</h4>
                       <p className="text-xs uppercase tracking-wider text-burgundy/50">{activeScent.tag}</p>
@@ -313,7 +343,7 @@ function Index() {
                   </div>
                   <p className="mt-6 text-xs uppercase tracking-[0.3em] text-gold">Select size</p>
                   <div className="mt-4 space-y-3">
-                    {timelessSizes.map((s) => (
+                    {(isDesignerScent ? designerSizes : timelessSizes).map((s) => (
                       <div
                         key={s.size}
                         className="flex items-center justify-between rounded-md border border-burgundy/15 bg-cream/40 px-5 py-4 transition-colors hover:border-gold"
@@ -341,10 +371,15 @@ function Index() {
             {/* Designer Collection */}
             <div className="mt-20">
               <h3 className="mb-8 font-display text-2xl italic text-burgundy">Designer Collection</h3>
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="animate-stagger grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {designerCollection.map((p) => (
                   <article key={p.name} className="group flex flex-col overflow-hidden rounded-md border border-burgundy/10 bg-background transition-all hover:border-gold hover:shadow-xl">
-                    <div className="aspect-[4/5] overflow-hidden bg-cream">
+                    <button
+                      type="button"
+                      onClick={() => setOpenScent(p.name)}
+                      className="aspect-[4/5] overflow-hidden bg-cream text-left"
+                      aria-label={`View sizes for ${p.name}`}
+                    >
                       <img
                         src={p.img}
                         alt={p.name}
@@ -352,18 +387,28 @@ function Index() {
                         height={900}
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = fallbackAssetUrl;
+                        }}
                       />
-                    </div>
+                    </button>
                     <div className="flex flex-1 flex-col p-6">
-                      <h3 className="font-display text-2xl italic text-burgundy">{p.name}</h3>
+                      <button
+                        type="button"
+                        onClick={() => setOpenScent(p.name)}
+                        className="text-left font-display text-2xl italic text-burgundy hover:text-gold"
+                      >
+                        {p.name}
+                      </button>
                       <p className="mt-1 text-xs uppercase tracking-wider text-burgundy/50">{p.tag}</p>
                       <div className="mt-6 flex items-center">
-                        <Link
-                          to="/signup"
+                        <button
+                          type="button"
+                          onClick={() => setOpenScent(p.name)}
                           className="rounded-full bg-burgundy px-5 py-2 text-xs font-medium uppercase tracking-wider text-cream transition-colors hover:bg-gold hover:text-burgundy"
                         >
-                          Sign Up to Order
-                        </Link>
+                          View Sizes
+                        </button>
                       </div>
                     </div>
                   </article>
@@ -385,7 +430,7 @@ function Index() {
                 Four commitments we make with every bottle we pour — from source to spray.
               </p>
             </div>
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-8">
+            <div className="animate-stagger grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-8">
               {reasons.map(({ i: Icon, n, t, d }) => (
                 <div key={t} className="group rounded-md border border-burgundy/10 bg-cream/50 p-6 transition-all hover:border-gold hover:bg-cream">
                   <div className="flex items-start justify-between">
@@ -495,7 +540,16 @@ function Index() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-16 md:grid-cols-4 lg:px-10">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2">
-              <img src={logo.url} alt="Amber La Rose" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
+              <img
+                src={logo}
+                alt="Amber La Rose"
+                width={40}
+                height={40}
+                className="h-10 w-10 rounded-full object-cover"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = fallbackAssetUrl;
+                }}
+              />
               <span className="font-display text-xl italic text-cream">Amber La Rose</span>
             </div>
             <p className="mt-4 max-w-xs text-sm text-cream/60">
