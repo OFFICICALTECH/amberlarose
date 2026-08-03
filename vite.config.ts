@@ -8,6 +8,8 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import fs from "node:fs";
 import path from "node:path";
 
+import type { IncomingMessage, ServerResponse } from "node:http";
+
 // Find any .asset.json file in src/assets dynamically
 let projectId = "dd08254a-6db6-4415-a8c2-9a101f142542"; // Fallback
 try {
@@ -37,7 +39,11 @@ export default defineConfig({
     {
       name: "lovable-assets-proxy-plugin",
       configureServer(server) {
-        const proxyMiddleware = async (req: any, res: any, next: any) => {
+        const proxyMiddleware = async (
+          req: IncomingMessage,
+          res: ServerResponse,
+          next: (err?: unknown) => void,
+        ) => {
           if (req.url && req.url.startsWith("/__l5e/")) {
             try {
               const targetUrl = `https://${proxyTargetHost}${req.url}`;

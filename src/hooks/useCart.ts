@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 
 export interface CartItem {
   id: string; // Combined name and size
+  productId?: string; // Database product ID
   name: string;
   size: string;
   price: string; // e.g. "₦14,000" or "₦8,500"
@@ -61,7 +62,7 @@ export const cartStore = {
     notify();
   },
 
-  addItem(name: string, size: string, price: string, img: string) {
+  addItem(name: string, size: string, price: string, img: string, productId?: string) {
     const itemId = `${name}-${size}`;
     const existingIndex = cartItems.findIndex((item) => item.id === itemId);
     const priceNum = parsePriceToNumber(price);
@@ -71,6 +72,7 @@ export const cartStore = {
     } else {
       cartItems.push({
         id: itemId,
+        productId,
         name,
         size,
         price,

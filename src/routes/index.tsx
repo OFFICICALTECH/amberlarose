@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { fetchProducts, Product } from "@/lib/products";
 import { useCart } from "@/hooks/useCart";
 import CartDrawer from "@/components/CartDrawer";
 import FragranceNotesGrid from "@/components/FragranceNotesGrid";
@@ -265,8 +266,15 @@ function Index() {
   const [mounted, setMounted] = useState(false);
   const [openScent, setOpenScent] = useState<string | null>(null);
 
+  const [dbProducts, setDbProducts] = useState<Product[]>([]);
+
   useEffect(() => {
     setMounted(true);
+    fetchProducts().then((prods) => {
+      if (prods && prods.length > 0) {
+        setDbProducts(prods);
+      }
+    });
   }, []);
   const [hasSession, setHasSession] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -494,9 +502,7 @@ function Index() {
               </div>
 
               <div className="mt-12 max-w-xs border-l border-gold/40 pl-5">
-                <p className="font-display text-lg font-bold text-burgundy">
-                  Our Craft
-                </p>
+                <p className="font-display text-lg font-bold text-burgundy">Our Craft</p>
                 <p className="mt-1 text-sm font-semibold text-burgundy">
                   Harnessing the power of natural ingredients to reveal the shape of your
                   personality.
